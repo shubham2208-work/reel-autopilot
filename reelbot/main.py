@@ -4,7 +4,7 @@ Env vars (all optional except the Instagram ones when actually posting):
   TOPIC              force a topic (else next line of topics.txt, else Wikipedia's featured article)
   DRY_RUN=true       build everything but do not post
   IG_USER_ID, IG_ACCESS_TOKEN   Instagram professional account + long-lived token
-  GITHUB_TOKEN / GEMINI_API_KEY / GROQ_API_KEY   free LLM providers (any one is enough)
+  GEMINI_API_KEY / GROQ_API_KEY   free LLM providers (either one is enough)
 """
 import datetime as dt
 import json

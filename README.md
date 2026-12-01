@@ -5,7 +5,7 @@ A GitHub Action that runs every day and, with **free tools only**:
 1. **Picks a topic.** It takes the next line of `topics.txt`. When the list runs out, it uses Wikipedia's featured article of the day.
 2. **Researches it** with the Wikipedia API (no key).
 3. **Writes a 5-part story** (a hook, three build-up parts, and a payoff) using a free LLM:
-   GitHub Models (free in Actions, no key) → Gemini free tier → Groq free tier → an offline fallback.
+   Gemini free tier → Groq free tier → an offline fallback that builds the parts from Wikipedia's own sentences.
 4. **Voices it** with Microsoft Edge neural TTS (`edge-tts`, no key), with word-by-word timing.
 5. **Adds background music**: a CC0 track from Openverse (no key), or a synthesized pad if none is found.
 6. **Draws the video in code** (Pillow + ffmpeg, no stock or AI images): a 1080×1920 Reel with
@@ -35,8 +35,8 @@ Public repos get unlimited Actions minutes. A private repo works too: each run t
 | `IG_USER_ID` | yes | Instagram user ID |
 | `IG_ACCESS_TOKEN` | yes | Long-lived token (lasts 60 days) |
 | `GH_PAT` | recommended | Fine-grained PAT for this repo with *Secrets: read & write*. It lets `refresh-ig-token.yml` renew the token automatically. |
-| `GEMINI_API_KEY` | optional | Free key from https://aistudio.google.com, used if GitHub Models fails |
-| `GROQ_API_KEY` | optional | Free key from https://console.groq.com, used as a second backup |
+| `GEMINI_API_KEY` | strongly recommended | Free key from https://aistudio.google.com/apikey: writes the story |
+| `GROQ_API_KEY` | optional | Free key from https://console.groq.com/keys: backup story writer |
 
 ### 4. Test it
 Go to **Actions → Daily Reel → Run workflow**, tick **dry_run**, and download the `reel-N` artifact to watch the video.

@@ -1,7 +1,7 @@
 """Turn research into a 5-part reel story using a FREE LLM.
 
-Order tried: GitHub Models (free inside Actions via GITHUB_TOKEN) -> Gemini free tier -> Groq free tier
--> an offline fallback built from the Wikipedia text, so the pipeline never hard-fails.
+Order tried: Gemini free tier -> Groq free tier -> an offline fallback built from the Wikipedia text,
+so the pipeline never hard-fails. (GitHub Models was retired on 2026-07-30, so it is no longer used.)
 """
 import json
 import os
@@ -40,8 +40,8 @@ def _extract_json(raw: str) -> dict:
     return data
 
 
-def _openai_style(url: str, key: str, model: str, prompt: str, extra_headers=None) -> str:
-    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json", **(extra_headers or {})}
+def _openai_style(url: str, key: str, model: str, prompt: str) -> str:
+    headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     body = {"model": model, "temperature": 0.8,
             "messages": [{"role": "user", "content": prompt}]}
     r = requests.post(url, headers=headers, json=body, timeout=120)
@@ -51,15 +51,6 @@ def _openai_style(url: str, key: str, model: str, prompt: str, extra_headers=Non
         return r.json()["choices"][0]["message"]["content"]
     except (ValueError, KeyError) as e:
         raise ValueError(f"unexpected response: {r.text[:300]}") from e
-
-
-def _github_models(prompt: str) -> str:
-    key = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_MODELS_TOKEN")
-    if not key:
-        raise RuntimeError("no GITHUB_TOKEN")
-    return _openai_style("https://models.github.ai/inference/chat/completions", key,
-                         os.environ.get("GH_MODEL", "openai/gpt-4.1-mini"), prompt,
-                         {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
 
 
 def _gemini(prompt: str) -> str:
@@ -105,7 +96,7 @@ def _fallback(research: dict) -> dict:
 
 def write_story(research: dict) -> dict:
     prompt = PROMPT.format(title=research["title"], url=research["url"], text=research["text"])
-    for name, fn in (("GitHub Models", _github_models), ("Gemini", _gemini), ("Groq", _groq)):
+    for name, fn in (("Gemini", _gemini), ("Groq", _groq)):
         for attempt in range(2):
             try:
                 story = _extract_json(fn(prompt))
