@@ -1,0 +1,12 @@
+# One topic per line. The bot uses the first unused one each run.
+# When the list runs out it uses Wikipedia's featured article of the day.
+Apollo 13
+The Great Molasses Flood
+Tunguska event
+Rosetta Stone
+Voynich manuscript
+Mary Celeste
+Titanic
+Chernobyl disaster
+The Dancing Plague of 1518
+Antikythera mechanism
